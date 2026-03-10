@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VisionVault - Spectacle Tracker</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background:#f5f7fa;
+margin:0;
+text-align:center;
+}
+
+header{
+background:white;
+padding:20px;
+box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.logo{
+width:70px;
+}
+
+h1{
+margin:5px;
+font-size:40px;
+color:#2c3e50;
+}
+
+.subtitle{
+color:#555;
+}
+
+.container{
+margin-top:30px;
+display:flex;
+justify-content:center;
+}
+
+.app-box{
+background:white;
+padding:25px;
+width:380px;
+border-radius:10px;
+box-shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+
+input{
+width:100%;
+padding:8px;
+margin:6px 0;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+padding:8px 12px;
+margin:5px;
+border:none;
+background:#2c7be5;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1a5ed9;
+}
+
+textarea{
+width:100%;
+height:140px;
+margin-top:10px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+.info{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:20px;
+margin-top:40px;
+}
+
+.card{
+background:white;
+padding:20px;
+width:250px;
+border-radius:10px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+.architecture{
+margin-top:40px;
+}
+
+.arch-box{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:20px;
+margin-top:20px;
+}
+
+.arch-box div{
+background:white;
+padding:20px;
+border-radius:10px;
+width:200px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<header>
+
+<img src="kl_logo.png" class="logo">
+
+<h1>VisionVault</h1>
+
+<p class="subtitle">
+Spectacle Management & Tracking System
+</p>
+
+</header>
+
+
+
+<div class="container">
+
+<div class="app-box">
+
+<h2>Spectacle Tracker</h2>
+
+<input type="text" id="owner" placeholder="Owner Name">
+
+<input type="text" id="brand" placeholder="Brand">
+
+<input type="text" id="power" placeholder="Lens Power">
+
+<input type="text" id="checkup" placeholder="Last Eye Check-up">
+
+<input type="text" id="location" placeholder="Last Seen Location">
+
+<div>
+
+<button onclick="addRecord()">Add Record</button>
+
+<button onclick="searchRecord()">Search by Brand</button>
+
+<button onclick="viewRecords()">View All Records</button>
+
+</div>
+
+<textarea id="display" placeholder="Records will appear here"></textarea>
+
+</div>
+
+</div>
+
+
+
+<div class="info">
+
+<div class="card">
+
+<h3>Key Features</h3>
+
+<ul>
+<li>Store spectacle details</li>
+<li>Search spectacles by brand</li>
+<li>Simple user interface</li>
+<li>Track last seen location</li>
+</ul>
+
+</div>
+
+
+<div class="card">
+
+<h3>Benefits</h3>
+
+<ul>
+<li>Find misplaced spectacles easily</li>
+<li>Save time searching</li>
+<li>Maintain digital records</li>
+</ul>
+
+</div>
+
+
+<div class="card">
+
+<h3>Future Improvements</h3>
+
+<ul>
+<li>GPS tracking integration</li>
+<li>Mobile app support</li>
+<li>Cloud storage</li>
+</ul>
+
+</div>
+
+</div>
+
+
+
+<div class="architecture">
+
+<h2>System Architecture</h2>
+
+<div class="arch-box">
+
+<div>
+<h4>User Interface</h4>
+<p>Form to enter spectacle details</p>
+</div>
+
+<div>
+<h4>Application Logic</h4>
+<p>Processes input and searches records</p>
+</div>
+
+<div>
+<h4>Data Storage</h4>
+<p>Stores records using JavaScript arrays</p>
+</div>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+let records = [];
+
+
+function addRecord(){
+
+let owner = document.getElementById("owner").value;
+let brand = document.getElementById("brand").value;
+let power = document.getElementById("power").value;
+let checkup = document.getElementById("checkup").value;
+let location = document.getElementById("location").value;
+
+let record = {
+owner: owner,
+brand: brand,
+power: power,
+checkup: checkup,
+location: location
+};
+
+records.push(record);
+
+alert("Record Added Successfully");
+
+}
+
+
+function searchRecord(){
+
+let brandSearch = document.getElementById("brand").value.toLowerCase();
+
+let output = "";
+
+for(let i=0;i<records.length;i++){
+
+if(records[i].brand.toLowerCase() === brandSearch){
+
+output +=
+"Owner: " + records[i].owner + "\n" +
+"Brand: " + records[i].brand + "\n" +
+"Power: " + records[i].power + "\n" +
+"Checkup: " + records[i].checkup + "\n" +
+"Location: " + records[i].location + "\n\n";
+
+}
+
+}
+
+if(output === ""){
+output = "No record found";
+}
+
+document.getElementById("display").value = output;
+
+}
+
+
+
+function viewRecords(){
+
+let output = "";
+
+for(let i=0;i<records.length;i++){
+
+output +=
+"Owner: " + records[i].owner + "\n" +
+"Brand: " + records[i].brand + "\n" +
+"Power: " + records[i].power + "\n" +
+"Checkup: " + records[i].checkup + "\n" +
+"Location: " + records[i].location + "\n\n";
+
+}
+
+document.getElementById("display").value = output;
+
+}
+
+</script>
+
+
+</body>
+</html>
